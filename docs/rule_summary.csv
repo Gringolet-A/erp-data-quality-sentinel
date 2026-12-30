@@ -1,0 +1,15 @@
+rule_id,name,domain,severity,findings,grain,action
+DQ01,Duplicate order-line key,Order master,Critical,15,line_id,Freeze ambiguous line; identify original record and reconcile its children.
+DQ02,Missing sales order,Order master,Critical,15,line_id,Resolve the missing order header or correct the order reference.
+DQ03,Missing item master,Order master,High,15,line_id,Restore or correct the item master reference.
+DQ04,Non-positive ordered quantity,Order master,High,15,line_id,Check source quantity and sign; returns are outside scope.
+DQ05,Negative sales unit price,Order master,High,15,line_id,"Validate pricing, discounts and sign conventions."
+DQ06,Orphan shipment,Fulfilment,Critical,15,shipment_id,Trace the shipment back to a valid sales line.
+DQ07,Shipment before order,Fulfilment,High,15,shipment_id,Validate source timestamps and posting sequence.
+DQ08,Shipped quantity exceeds order,Fulfilment,High,15,line_id,Reconcile split shipments and authorized overdelivery tolerances.
+DQ09,Orphan invoice,Billing,Critical,15,invoice_id,Hold reconciliation until the source sales line is identified.
+DQ10,Billed quantity exceeds shipments,Billing,Critical,15,line_id,Reconcile quantities against shipments; investigate billing exceptions.
+DQ11,Invoice amount mismatch,Billing,High,15,invoice_id,"Compare line price, quantity and rounding; investigate allowed adjustments."
+DQ12,Invoice currency mismatch,Billing,High,15,invoice_id,Validate transaction currency; do not aggregate currencies blindly.
+DQ13,Duplicate invoice key,Billing,Critical,15,invoice_id,Reconcile invoice records and exclude ambiguous duplicates from dependent totals.
+DQ14,Invoice before first shipment,Billing,Medium,15,invoice_id,Confirm posting dates; prepayments are excluded from this case study.

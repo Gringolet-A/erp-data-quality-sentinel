@@ -1,0 +1,26 @@
+{
+  "source_rows": {
+    "items": 700,
+    "orders": 4000,
+    "lines": 9857,
+    "shipments": 9491,
+    "invoices": 6931
+  },
+  "findings": 210,
+  "suppression": {
+    "ambiguous_sales_lines": 15,
+    "ambiguous_invoice_groups": 15
+  },
+  "ground_truth_evaluation": {
+    "tp": 210,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "unexpected_findings": [],
+    "missed_findings": []
+  },
+  "amount_tolerance": 0.02,
+  "seed": 42
+}
